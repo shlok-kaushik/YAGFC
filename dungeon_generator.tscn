@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3 uid="uid://ccg4bf1cqy14h"]
+
+[ext_resource type="Script" uid="uid://c4u0lobur6btc" path="res://dungeon_generator.gd" id="1_noacq"]
+[ext_resource type="Texture2D" uid="uid://7mhb1c4171y5" path="res://assets/character and tileset/Dungeon_Tileset.png" id="2_2ij2s"]
+[ext_resource type="PackedScene" uid="uid://dumodgg357k5" path="res://player.tscn" id="3_2ij2s"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ps43n"]
+texture = ExtResource("2_2ij2s")
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_2il45"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_ps43n")
+
+[node name="DungeonGenerator" type="Node2D" node_paths=PackedStringArray("tilemap")]
+script = ExtResource("1_noacq")
+tilemap = NodePath("TileMapLayer")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_set = SubResource("TileSet_2il45")
+
+[node name="player" parent="." instance=ExtResource("3_2ij2s")]
+scale = Vector2(0.6, 0.6)
