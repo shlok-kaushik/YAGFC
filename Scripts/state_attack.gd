@@ -10,7 +10,7 @@ var combo : bool = false
 @onready var hurtbox: Hurtbox = $"../../interactions/Hurtbox"
 
 func Enter() -> void:
-	
+	animation_player.speed_scale = 2.0
 	player.UpdateAnimation("attack")
 	audio.stream = attack_sound
 	audio.pitch_scale = randf_range(0.9 , 1.1 )
@@ -21,11 +21,13 @@ func Enter() -> void:
 	hurtbox.monitoring = true
 	pass
 func Exit()-> void:
+	animation_player.speed_scale =1.0
 	animation_player.animation_finished.disconnect(EndAttack)
 	attacking = false
 	hurtbox.monitoring = false
 	pass
-
+func init() -> void:
+	pass
 func Process(_delta : float) -> State:
 	player.velocity -= player.velocity * decelerate_speed * _delta 
 	if attacking == false:

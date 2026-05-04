@@ -1,5 +1,5 @@
 class_name State extends Node
-
+static var state_machine : PlayerStateMachine
 static var player : Player
 
 func _ready() -> void:

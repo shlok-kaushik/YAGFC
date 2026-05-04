@@ -1,7 +1,11 @@
 extends Node2D
-
+@export var slime: PackedScene
 @export var tilemap : TileMapLayer
 @onready var player: Player = $player
+var key_owned : bool = false
+@onready var key: Key = $Key
+var score:int = 0
+@onready var scorel: Label = $CanvasLayer/HBoxContainer/score
 
 
 const DUNGEON_WIDTH = 100
@@ -12,7 +16,10 @@ enum TileType { EMPTY, FLOOR, WALL }
 var dungeon_grid = []
 
 func _ready():
+	
 	create_dungeon()
+	key.pickeup.connect(_check_key)
+	Globalmanager.changeTilemapsBound(GetTilemapBounds())
 
 func _input(event):
 	if event is InputEventKey and event.is_pressed():
@@ -111,9 +118,62 @@ func render_dungeon():
 				TileType.WALL: tilemap.set_cell(Vector2i(x, y), 0, Vector2i(1,0))
 
 func create_dungeon():
-	place_player(generate_dungeon())
+	var rooms = generate_dungeon()
+	place_player(rooms)
 	add_walls()
+	place_enemies(rooms)
+	place_key(rooms)
 	render_dungeon()
-
+func place_key(rooms : Array[Rect2])->void:
+	var temp = rooms.pick_random()
+	key.position = get_random_point_in_room(temp)
 func place_player(rooms : Array[Rect2]):
 	player.position = rooms.pick_random().get_center() * 16
+func GetTilemapBounds() -> Array[Vector2]:
+	var min_x = DUNGEON_WIDTH
+	var max_x = 0
+	var min_y = DUNGEON_HEIGHT
+	var max_y = 0
+	
+	for y in range(DUNGEON_HEIGHT):
+		for x in range(DUNGEON_WIDTH):
+			if dungeon_grid[y][x] == TileType.FLOOR:
+				min_x = min(min_x, x)
+				max_x = max(max_x, x)
+				min_y = min(min_y, y)
+				max_y = max(max_y, y)
+	
+	var tile_size = 16
+	
+	var top_left = Vector2(min_x, min_y) * tile_size
+	var bottom_right = Vector2(max_x + 1, max_y + 1) * tile_size
+	
+	return [top_left, bottom_right]
+	
+func place_enemies(rooms: Array[Rect2]):
+	for room in rooms:
+		var count = randi_range(1, 3)
+
+		for i in range(count):
+			var pos = get_random_point_in_room(room)
+
+			if pos.distance_to(player.position) < 100:
+				continue
+
+			var enemy = slime.instantiate()
+			enemy.position = pos
+			enemy.enemy_destroyed.connect(_update_score)
+			add_child(enemy)
+func get_random_point_in_room(room: Rect2) -> Vector2:
+	var x = randf_range(room.position.x, room.end.x)
+	var y = randf_range(room.position.y, room.end.y)
+	return Vector2(x, y) * 16
+func _check_key()->void:
+	if key_owned == true:
+		key.queue_free()
+	pass
+func _update_score()->void:
+	score+=1
+	scorel.text = str(score)
+	
+	pass

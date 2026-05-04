@@ -1,8 +1,13 @@
-[gd_scene load_steps=2 format=3 uid="uid://bsexf28jsw2dw"]
+[gd_scene load_steps=3 format=3 uid="uid://bsexf28jsw2dw"]
 
 [ext_resource type="PackedScene" uid="uid://dumodgg357k5" path="res://player.tscn" id="1_rupst"]
+[ext_resource type="PackedScene" uid="uid://by3xlw61mij24" path="res://enemy/slime/slime.tscn" id="2_wt17y"]
 
 [node name="playground" type="Node2D"]
 
 [node name="player" parent="." instance=ExtResource("1_rupst")]
 position = Vector2(236.99998, 124.99999)
+
+[node name="Slime" parent="." instance=ExtResource("2_wt17y")]
+position = Vector2(257, 132)
+scale = Vector2(0.3, 0.3)

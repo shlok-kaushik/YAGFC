@@ -8,10 +8,7 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 func AreaEntered(a: Area2D) ->void:
 	if a is Hitbox:
-		a.take_damage(damage)
+		a.take_damage(self)
 	

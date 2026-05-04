@@ -1,8 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://ccg4bf1cqy14h"]
+[gd_scene load_steps=8 format=3 uid="uid://ccg4bf1cqy14h"]
 
 [ext_resource type="Script" uid="uid://c4u0lobur6btc" path="res://dungeon_generator.gd" id="1_noacq"]
 [ext_resource type="Texture2D" uid="uid://7mhb1c4171y5" path="res://assets/character and tileset/Dungeon_Tileset.png" id="2_2ij2s"]
+[ext_resource type="PackedScene" uid="uid://by3xlw61mij24" path="res://enemy/slime/slime.tscn" id="2_ps43n"]
 [ext_resource type="PackedScene" uid="uid://dumodgg357k5" path="res://player.tscn" id="3_2ij2s"]
+[ext_resource type="PackedScene" uid="uid://lfrjegnjswjx" path="res://key.tscn" id="5_2il45"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ps43n"]
 texture = ExtResource("2_2ij2s")
@@ -16,6 +18,7 @@ sources/0 = SubResource("TileSetAtlasSource_ps43n")
 
 [node name="DungeonGenerator" type="Node2D" node_paths=PackedStringArray("tilemap")]
 script = ExtResource("1_noacq")
+slime = ExtResource("2_ps43n")
 tilemap = NodePath("TileMapLayer")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
@@ -23,3 +26,23 @@ tile_set = SubResource("TileSet_2il45")
 
 [node name="player" parent="." instance=ExtResource("3_2ij2s")]
 scale = Vector2(0.6, 0.6)
+
+[node name="Key" parent="." instance=ExtResource("5_2il45")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -57.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="score_lable" type="Label" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+text = "Score: "
+
+[node name="score" type="Label" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+text = "0"

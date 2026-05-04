@@ -9,7 +9,8 @@ var step_interval := 0.4
 
 func _ready() -> void:
 	pass 
-
+func init() -> void:
+	pass
 func Enter() -> void:
 	player.UpdateAnimation("run")
 	pass

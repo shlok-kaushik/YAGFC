@@ -1,0 +1,62 @@
+[gd_scene load_steps=4 format=3 uid="uid://37wi2hxp107y"]
+
+[ext_resource type="Script" uid="uid://kacik4q5qiv2" path="res://player_hud.gd" id="1_6vp4k"]
+[ext_resource type="Texture2D" uid="uid://d0qnayhb5abt4" path="res://assets/Player/gui-health.png" id="1_cs3pk"]
+[ext_resource type="PackedScene" uid="uid://crlut2rnapnpx" path="res://heart_gui.tscn" id="2_6vp4k"]
+
+[node name="PlayerHud" type="CanvasLayer"]
+scale = Vector2(2, 2)
+transform = Transform2D(2, 0, 0, 2, 0, 0)
+script = ExtResource("1_6vp4k")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Control"]
+position = Vector2(460, 10)
+texture = ExtResource("1_cs3pk")
+region_enabled = true
+region_rect = Rect2(29.260246, 0, 33.739754, 8.547367)
+
+[node name="HFlowContainer" type="HFlowContainer" parent="Control"]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 18.0
+offset_right = 480.0
+offset_bottom = 28.0
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 2
+alignment = 1
+
+[node name="heart" parent="Control/HFlowContainer" instance=ExtResource("2_6vp4k")]
+layout_mode = 2
+
+[node name="heart2" parent="Control/HFlowContainer" instance=ExtResource("2_6vp4k")]
+layout_mode = 2
+
+[node name="heart3" parent="Control/HFlowContainer" instance=ExtResource("2_6vp4k")]
+layout_mode = 2
+
+[node name="heart4" parent="Control/HFlowContainer" instance=ExtResource("2_6vp4k")]
+layout_mode = 2
+
+[node name="heart5" parent="Control/HFlowContainer" instance=ExtResource("2_6vp4k")]
+layout_mode = 2
+
+[node name="heart6" parent="Control/HFlowContainer" instance=ExtResource("2_6vp4k")]
+layout_mode = 2
+
+[node name="heart7" parent="Control/HFlowContainer" instance=ExtResource("2_6vp4k")]
+layout_mode = 2
+
+[node name="heart8" parent="Control/HFlowContainer" instance=ExtResource("2_6vp4k")]
+layout_mode = 2
+
+[node name="heart9" parent="Control/HFlowContainer" instance=ExtResource("2_6vp4k")]
+layout_mode = 2
